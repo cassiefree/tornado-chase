@@ -1,0 +1,394 @@
+:root {
+  color-scheme: dark;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #e5e8d8;
+  background: #426b78;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 280px;
+  min-height: 100vh;
+}
+
+.app {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  overflow: hidden;
+  padding: 20px 14px 14px;
+  background:
+    linear-gradient(180deg, rgba(28, 54, 66, 0.08), rgba(31, 49, 51, 0.32)),
+    linear-gradient(180deg, #426b78 0%, #66858a 42%, #8c9f82 73%, #33483b 100%);
+}
+
+.storm-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.storm-scene::before {
+  position: absolute;
+  inset: 0 0 24%;
+  content: '';
+  opacity: 0.76;
+  background:
+    linear-gradient(90deg, transparent 7%, #829397 7% 26%, transparent 26%) 0
+      38% / 100% 4px no-repeat,
+    linear-gradient(90deg, transparent 18%, #71858a 18% 55%, transparent 55%) 0
+      45% / 100% 3px no-repeat,
+    linear-gradient(90deg, transparent 62%, #829397 62% 91%, transparent 91%) 0
+      34% / 100% 4px no-repeat,
+    radial-gradient(ellipse at 18% 20%, #596b79 0 14%, transparent 15%),
+    radial-gradient(ellipse at 68% 28%, #5d7180 0 18%, transparent 19%),
+    linear-gradient(180deg, #334b58 0 26%, transparent 58%);
+}
+
+.storm-scene::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 23%;
+  content: '';
+  background:
+    repeating-linear-gradient(
+        90deg,
+        transparent 0 13px,
+        rgba(42, 56, 44, 0.8) 13px 15px,
+        transparent 15px 25px
+      )
+      0 22% / 100% 28% no-repeat,
+    linear-gradient(180deg, #788b59 0 12%, #344b3b 12% 20%, #333d3e 20% 100%);
+}
+
+.storm-cloud {
+  position: absolute;
+  width: 110px;
+  height: 25px;
+  background: #303c4c;
+  box-shadow:
+    14px -12px 0 -2px #303c4c,
+    37px -17px 0 -5px #303c4c,
+    34px 5px 0 -2px #5d7180,
+    13px 4px 0 -4px #95a6a2;
+  image-rendering: pixelated;
+  opacity: 0.8;
+}
+
+.storm-cloud-one {
+  top: 13%;
+  left: 5%;
+  animation: cloud-drift 28s ease-in-out infinite alternate;
+}
+
+.storm-cloud-two {
+  top: 24%;
+  right: 8%;
+  transform: scale(0.8);
+  animation: cloud-drift 34s ease-in-out infinite alternate-reverse;
+}
+
+.farm-barn {
+  position: absolute;
+  bottom: 15%;
+  left: 43%;
+  width: 86px;
+  height: 48px;
+  background: #9e5143;
+  filter: drop-shadow(4px 4px 0 rgba(32, 45, 43, 0.6));
+  clip-path: polygon(
+    0 26%,
+    18% 26%,
+    18% 0,
+    82% 0,
+    82% 26%,
+    100% 26%,
+    100% 100%,
+    0 100%
+  );
+}
+
+.farm-barn::before {
+  position: absolute;
+  inset: 30% 42% 0;
+  border-top: 2px solid #d89562;
+  content: '';
+  background: repeating-linear-gradient(
+    90deg,
+    #713f3a 0 4px,
+    #b65f49 4px 8px
+  );
+}
+
+.farm-barn::after {
+  position: absolute;
+  top: 39%;
+  left: 38%;
+  width: 24%;
+  height: 23%;
+  border: 2px solid #473832;
+  content: '';
+  background: #334c51;
+  box-shadow:
+    -24px -8px 0 -5px #c5e0d7,
+    25px -8px 0 -5px #c5e0d7;
+}
+
+.windmill {
+  position: absolute;
+  bottom: 17%;
+  width: 8px;
+  height: 100px;
+}
+
+.windmill-one {
+  left: 20%;
+  transform: scale(0.82);
+}
+
+.windmill-two {
+  right: 17%;
+  transform: scale(0.68);
+}
+
+.windmill-tower {
+  position: absolute;
+  bottom: 0;
+  left: 2px;
+  width: 4px;
+  height: 70px;
+  background: #554938;
+}
+
+.windmill-rotor {
+  position: absolute;
+  top: 10px;
+  left: -17px;
+  width: 42px;
+  height: 42px;
+  background:
+    linear-gradient(90deg, transparent 45%, #d2bd85 45% 55%, transparent 55%),
+    linear-gradient(0deg, transparent 45%, #d2bd85 45% 55%, transparent 55%);
+  transform-origin: center;
+  animation: windmill-spin 12s steps(8, end) infinite;
+}
+
+.windmill-rotor::after {
+  position: absolute;
+  top: 17px;
+  left: 17px;
+  width: 8px;
+  height: 8px;
+  content: '';
+  background: #d5bd79;
+}
+
+.farm-field {
+  position: absolute;
+  right: 0;
+  bottom: 9%;
+  left: 0;
+  height: 4px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #82915a 0 18px,
+      transparent 18px 34px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 5px,
+      #344b3b 5px 7px,
+      transparent 7px 17px
+    );
+}
+
+.launch-card {
+  position: relative;
+  z-index: 1;
+  width: min(440px, 100%);
+  padding: 24px clamp(18px, 5vw, 36px);
+  border: 2px solid #f3cb79;
+  background: rgba(27, 39, 43, 0.94);
+  box-shadow:
+    0 0 0 5px rgba(27, 39, 43, 0.72),
+    0 16px 40px rgba(12, 24, 27, 0.42);
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: #a6c8c3;
+  font-family: monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.storm-emblem {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  margin: 0 auto 6px;
+  place-items: center;
+  border: 2px solid #f3cb79;
+  background: #334c51;
+  color: #f3cb79;
+  font-family: monospace;
+  font-size: 1.5rem;
+  font-weight: 900;
+  box-shadow: 3px 3px 0 #111522;
+}
+
+.title {
+  margin: 0;
+  color: #f3cb79;
+  font-family: monospace;
+  font-size: clamp(2.2rem, 10vw, 3.5rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: 0.04em;
+  text-shadow:
+    3px 3px 0 #171a28,
+    5px 5px 0 #856442;
+}
+
+.welcome {
+  margin: 14px 0 8px;
+  color: #e5e8d8;
+  font-family: monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.description {
+  max-width: 340px;
+  margin: 0 auto 14px;
+  color: #ced7c8;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.game-facts {
+  margin: 0 0 14px;
+  color: #f3cb79;
+  font-family: monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.start-button {
+  width: 100%;
+  min-height: 48px;
+  border: 3px solid #111522;
+  background: #f3cb79;
+  box-shadow: 0 4px 0 #89543e;
+  color: #25283c;
+  cursor: pointer;
+  font-family: monospace;
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  transition:
+    transform 120ms ease,
+    background-color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.start-button:hover,
+.start-button:focus-visible {
+  transform: translateY(-2px);
+  background: #ffe3a0;
+  box-shadow: 0 6px 0 #89543e;
+}
+
+.start-button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #89543e;
+}
+
+.controls {
+  margin: 13px 0 0;
+  color: #a6c8c3;
+  font-size: 0.78rem;
+}
+
+.footer {
+  position: relative;
+  z-index: 1;
+  color: #ced7c8;
+  font-family: monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-shadow: 1px 1px #171a28;
+}
+
+@keyframes windmill-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cloud-drift {
+  to {
+    translate: 18px 4px;
+  }
+}
+
+@media (max-height: 540px) {
+  .app {
+    gap: 8px;
+    padding-top: 12px;
+  }
+
+  .launch-card {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
+  .eyebrow {
+    margin-bottom: 6px;
+  }
+
+  .storm-emblem {
+    display: none;
+  }
+
+  .welcome {
+    margin-top: 8px;
+  }
+
+  .description {
+    margin-bottom: 8px;
+  }
+
+  .game-facts {
+    margin-bottom: 8px;
+  }
+
+  .controls {
+    margin-top: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .storm-cloud-one,
+  .storm-cloud-two,
+  .windmill-rotor {
+    animation: none;
+  }
+}
